@@ -101,7 +101,7 @@ Install the plugin with your preferred package manager:
 ```lua
 -- Packer
 use({
-  "folke/drop.nvim",
+  "golune/drop.nvim",
   event = "VimEnter",
   config = function()
     require("drop").setup()
@@ -110,7 +110,7 @@ use({
 
 -- Lazy.nvim
 {
-  "folke/drop.nvim",
+  "golune/drop.nvim",
   opts = {
     -- ...
   }
@@ -153,6 +153,7 @@ require("drop").setup({
     { theme = "spring", from = { month = 3, day = 20 }, to = { month = 6, day = 20 } },
     { theme = "summer", from = { month = 6, day = 21 }, to = { month = 9, day = 21 } },
   },
+  use_theme_colors = true,
   max = 75, -- maximum number of drops on the screen
   interval = 100, -- every 150ms we update the drops
   screensaver = 1000 * 60 * 5, -- show after 5 minutes. Set to false, to disable
