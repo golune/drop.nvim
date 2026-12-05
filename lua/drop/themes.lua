@@ -599,4 +599,22 @@ local themes = {
   },
 }
 
+-- Nerd Font variants reuse the palettes of their original themes.
+local nerd_symbols = {
+  arcade = { "󰊗", "󰯉", "󰉉", "󰓥", "󰒘", "󰡛" },
+  cats = { "󰄛", "󰏩" },
+  coffee = { "󰅶", "󰅷", "󰟈", "󰆘", "󰥚" },
+  halloween = { "󰮿", "󰊠", "󰭟", "󱇪", "󰚌", "󰏒" },
+  leaves = { "󰌪", "󰲓", "󰔱", "󱢗", "󰟟" },
+  snow = { "󰜗", "󰒷", "󰖘", "󱌇", "󰜐" },
+  space = { "󰀘", "󱓞", "󰑱", "󰭎", "󰫢", "󰖔" },
+  spring = { "󰹦", "󰉊", "󰧱", "󰠖", "󱖉", "󰾡" },
+  summer = { "󰖙", "󰂒", "󱁕", "󰻈", "󰓠", "󰞍" },
+  xmas = { "󰐅", "󰹄", "󰂚", "󰜗", "󰒷", "󰫢" },
+}
+
+for name, symbols in pairs(nerd_symbols) do
+  themes["nerd_" .. name] = { symbols = symbols, colors = vim.deepcopy(themes[name].colors) }
+end
+
 return themes

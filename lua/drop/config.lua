@@ -15,6 +15,7 @@ local uv = vim.uv or vim.loop
 M.defaults = {
   ---@type DropTheme|string
   theme = "auto", -- when auto, it will choose a theme based on the date
+  use_theme_colors = true, -- set to false to use the colorscheme foreground for drops
   ---@type ({theme: string}|DropDate|{from:DropDate, to:DropDate}|{holiday:"us_thanksgiving"|"easter"})[]
   themes = {
     { theme = "new_year", month = 1, day = 1 },
@@ -162,6 +163,14 @@ end
 
 function M.colors()
   vim.api.nvim_set_hl(0, "Drop", { bg = "NONE", nocombine = true })
+  if not M.options.use_theme_colors then
+    -- Keep the glyphs visible at full window transparency.
+    local normal = vim.api.nvim_get_hl_by_name("Normal", true)
+    local normal_cterm = vim.api.nvim_get_hl_by_name("Normal", false)
+    vim.api.nvim_set_hl(0, "DropText", { fg = normal.foreground, ctermfg = normal_cterm.foreground, blend = 0 })
+    return
+  end
+
   local theme = M.get_theme()
   for i, color in ipairs(theme.colors) do
     local hl_group = "Drop" .. i

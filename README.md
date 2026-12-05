@@ -81,6 +81,14 @@ Currently, the following default themes are available:
 62. **zodiac** - ♈, ♉, ♊, ♋, ♌, ♍, ♎, ♏, ♐, ♑, ♒, ♓
 63. **zoo** - 🦁 🐘 🦓 🦒 🦅 🦉 🐆
 
+### Nerd Font themes
+
+Select a Nerd Font variant with the `theme` option or use its name in the
+`themes` calendar. These variants use glyphs from a Nerd Font.
+
+- `nerd_arcade`, `nerd_cats`, `nerd_coffee`, `nerd_space`
+- `nerd_halloween`, `nerd_leaves`, `nerd_snow`, `nerd_spring`, `nerd_summer`, `nerd_xmas`
+
 ## ⚡️ Requirements
 
 - Neovim >= 0.8.0
@@ -111,6 +119,16 @@ use({
 
 ## ⚙️ Configuration
 
+Set `use_theme_colors = false` to draw drops in your Neovim colorscheme's
+normal foreground. For example, to show Nerd Font snow with your colorscheme, use
+
+```lua
+require("drop").setup({
+  theme = "nerd_snow",
+  use_theme_colors = false,
+})
+```
+
 **drop.nvim** comes with the following defaults:
 
 ```lua
@@ -118,6 +136,7 @@ use({
 
   ---@type DropTheme|string
   theme = "auto", -- when auto, it will choose a theme based on the date
+  use_theme_colors = true, -- set to false to use the colorscheme foreground for drops
   ---@type ({theme: string}|DropDate|{from:DropDate, to:DropDate}|{holiday:"us_thanksgiving"|"easter"})[]
   themes = {
     { theme = "new_year", month = 1, day = 1 },

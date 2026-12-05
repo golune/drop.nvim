@@ -33,10 +33,12 @@ function Drop:init()
   local symbols = vim.tbl_map(function(symbol)
     return type(symbol) == "function" and symbol() or symbol
   end, theme.symbols)
-  local colors = vim.tbl_keys(theme.colors)
-
   self.symbol = symbols[math.random(1, #symbols)]
-  self.hl_group = "Drop" .. math.random(1, #colors) .. (math.random(1, 3) == 1 and "Bold" or "")
+  if config.options.use_theme_colors then
+    self.hl_group = "Drop" .. math.random(1, #theme.colors) .. (math.random(1, 3) == 1 and "Bold" or "")
+  else
+    self.hl_group = "DropText"
+  end
   self.row = 0
   self.col = math.random(0, vim.go.columns - vim.fn.strwidth(self.symbol))
   self.speed = math.random(1, 2)
